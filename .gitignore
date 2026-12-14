@@ -1,0 +1,7 @@
+venv/
+__pycache__/
+*.env
+backups_ref/
+CSV/
+Configs bases R et S.txt
+conseils bugs

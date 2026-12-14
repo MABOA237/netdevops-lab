@@ -1,0 +1,19 @@
+Le Projet 1A (que nous avions mentionné plus haut) est le Collecteur d'inventaire matériel (CSV).
+Objectif
+
+Passer d'un script ciblant un seul équipement à l'automatisation sur plusieurs équipements simultanément (R1, R2, SW1), en extrayant des données structurées (au lieu de texte brut) pour générer un fichier d'inventaire exploitable sous Excel/LibreOffice.
+Ce que tu dois réaliser concrètement
+
+    Topologie GNS3 : Ajouter un 2e routeur (R2) et ton switch (SW1) sur le même réseau de management (192.168.122.0/24) avec SSH activé.
+
+    Script Python (inventaire_csv.py) :
+
+        Définir une liste de dictionnaires contenant les paramètres de connexion de chaque équipement.
+
+        Boucler (for) sur cette liste et gérer les erreurs de connexion (try / except) pour qu'un équipement hors ligne ne plante pas tout le script.
+
+        Envoyer show version avec l'option use_textfsm=True (qui transforme automatiquement la sortie Cisco en dictionnaire Python).
+
+        Extraire pour chaque machine : Hostname, IP, Modèle, Version IOS, Numéro de série, Uptime.
+
+        Écrire le tout dans un fichier inventaire_parc.csv grâce au module standard csv.

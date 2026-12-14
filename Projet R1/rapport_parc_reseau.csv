@@ -1,0 +1,4 @@
+Hostname;IP_Management;Modele;Version_IOS;Numero_Serie;Uptime;Conformite;Ecarts detecters
+R1;192.168.122.2;IOSv;15.9(3)M14;['9QSQLLK1LDZGN1P6TQTDT'];1 hour, 54 minutes;3/5;Manques: banner motd, Manques: ntp server
+S1;192.168.122.3;IOSv;;['9GCDI51KIIG'];1 hour, 55 minutes;2/5;Manques: banner motd, Manques: ntp server, Interdit: transport input all
+R2;192.168.122.4;IOSv;15.9(3)M14;['9VFFW2GCGX4ARG93AZUQA'];1 hour, 54 minutes;3/5;Manques: banner motd, Manques: ntp server

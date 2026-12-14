@@ -1,0 +1,13 @@
+### Objectif
+Détecter toute modification non autorisée ou oubliée en comparant la `running-config` actuelle de chaque équipement avec un fichier de référence (`backups_ref/R1_ref.txt`, etc.) grâce au module standard **`difflib`**.
+
+### Étapes à réaliser
+1. **Créer un dossier `backups_ref/`** et y enregistrer une première sauvegarde propre (`R1_ref.txt`, `S1_ref.txt`, `R2_ref.txt`).
+2. **Nettoyer les lignes dynamiques :** Avant de comparer, ignorer les lignes qui changent toutes seules à chaque `show running-config` (notamment `Building configuration...`, `Current configuration : ... bytes`, et les horodatages `ntp clock-period` ou `! Last configuration change`).
+3. **Comparer avec `difflib.unified_diff()` :**
+   - Lire le fichier de référence ligne par ligne (`splitlines()`).
+   - Découper la `running-config` récupérée par Netmiko (`splitlines()`).
+   - Passer les deux listes à `difflib.unified_diff(..., lineterm="")`.
+4. **Afficher le verdict :**
+   - Si `diff` est vide -> `[OK] R1 : Aucune dérive détectée.`
+   - Sinon -> `[ALERTE] R1 : Dérive détectée !` suivi uniquement des lignes `+` (ajoutées) et `-` (supprimées). 

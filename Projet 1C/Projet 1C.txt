@@ -1,0 +1,18 @@
+Objectif
+
+Vérifier automatiquement que tes équipements respectent les bonnes pratiques de sécurité et d'exploitation définies dans une politique de référence (SSHv2 uniquement, pas de Telnet sur les lignes VTY, présence d'un serveur NTP et d'un bannière MOTD), puis générer un rapport clair par équipement.
+Étapes à réaliser
+
+    Récupérer la configuration complète (show running-config) de chaque équipement (R1, S1, R2).
+
+    Définir tes règles de conformité dans un dictionnaire Python (règles obligatoires à trouver vs règles interdites) :
+
+        Obligatoires : ip ssh version 2, ntp server, banner motd
+
+        Interdites : transport input telnet, transport input all
+
+    Vérifier chaque règle sur le texte de la running-config (in / not in) et calculer un score de conformité (ex. 4/5).
+
+    Afficher un rapport lisible dans le terminal ([CONFORME] ou [NON CONFORME] avec le détail des règles manquantes)
+
+    
